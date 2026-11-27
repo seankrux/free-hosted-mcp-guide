@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Free Hosted MCP Servers — Ranked Guide</title>
+  <meta name="description" content="Verified free hosted MCP endpoints, discovery directories, and when to use each server. Research dated 2026-11-27." />
+  <style>
+    :root {
+      --background: #0c0d10;
+      --foreground: #e8e9ed;
+      --muted: #989aa5;
+      --card: #15171c;
+      --border: #2a2d35;
+      --primary: #6ea8fe;
+      --accent: #7dd3a8;
+      --warning: #f0c674;
+      --radius: 10px;
+      --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      color: var(--foreground);
+      line-height: 1.55;
+      font-size: 15px;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 24px 20px 64px; }
+    header {
+      margin-bottom: 32px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    h1 { font-size: 1.75rem; font-weight: 650; margin: 0 0 8px; letter-spacing: -0.02em; }
+    .meta { color: var(--muted); font-size: 0.9rem; }
+    .meta a { color: var(--primary); }
+  h2 {
+      font-size: 1.25rem;
+      margin: 40px 0 12px;
+      color: var(--foreground);
+    }
+    h3 { font-size: 1rem; margin: 24px 0 8px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+    p { color: var(--muted); max-width: 72ch; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+    .pill {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .pill strong { color: var(--accent); font-weight: 600; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin: 16px 0;
+    }
+    .scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 12px 0 20px; border-radius: var(--radius); border: 1px solid var(--border); }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+      min-width: 880px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: #1a1d24;
+      color: var(--muted);
+      font-weight: 600;
+      position: sticky;
+      top: 0;
+    }
+    tr:last-child td { border-bottom: none; }
+    .rank { font-weight: 700; color: var(--primary); width: 2.5em; }
+    code, .endpoint {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: #c5d4ff;
+      word-break: break-all;
+    }
+    .warn { color: var(--warning); }
+    footer {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    ul.compact { margin: 8px 0; padding-left: 1.2rem; color: var(--muted); }
+    ul.compact li { margin: 4px 0; }
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    @media (max-width: 640px) {
+      h1 { font-size: 1.4rem; }
+      .wrap { padding: 16px 12px 48px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Free Hosted MCP Servers</h1>
+      <p class="meta">
+        Ranked for coding agents (Cursor, Claude Code, VS Code). Research verified <strong>2026-11-27</strong>.
+        Hosted = provider runs the endpoint; not local stdio.
+      </p>
+      <div class="pill-row">
+        <span class="pill"><strong>20</strong> servers</span>
+        <span class="pill"><strong>11</strong> directories</span>
+        <span class="pill">Streamable HTTP</span>
+        <span class="pill">No secrets in this doc</span>
+      </div>
+    </header>
+
+    <section>
+      <h2>Quick picks</h2>
+      <div class="card">
+        <ul class="compact">
+          <li><strong>Start here:</strong> Context7 + Cloudflare Docs + Tavily or Exa (docs + web, minimal signup).</li>
+          <li><strong>On Cloudflare:</strong> Add <code>https://mcp.cloudflare.com/mcp</code> after OAuth.</li>
+          <li><strong>Writes:</strong> Enable tool approval for Stripe, Supabase, ngrok, Hostinger, Outscraper.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Servers by importance</h2>
+      <p>Rank 1 = add first for most dev teams. Examples are prompts you can paste after connecting the server.</p>
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Server</th>
+              <th>Endpoint</th>
+              <th>Auth</th>
+              <th>Free tier</th>
+              <th>Description</th>
+              <th>When to use</th>
+              <th>Example use cases</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="rank">1</td><td>Context7</td><td class="endpoint">https://mcp.context7.com/mcp</td><td>OAuth / API key</td><td>1k calls/mo</td><td>Fresh library docs in-context</td><td>Any unfamiliar API or new major version</td><td>“Prisma RLS pattern with current docs”</td></tr>
+            <tr><td class="rank">2</td><td>Cloudflare Docs</td><td class="endpoint">https://docs.mcp.cloudflare.com/mcp</td><td>None</td><td>No limit stated</td><td>Official CF developer docs search</td><td>Workers, R2, DNS, Agents SDK</td><td>“Durable Object alarm API from docs”</td></tr>
+            <tr><td class="rank">3</td><td>Exa</td><td class="endpoint">https://mcp.exa.ai/mcp</td><td>None / OAuth / key</td><td>Keyless rate limits</td><td>Web search + fetch</td><td>Fast research without account</td><td>“Find 2025 posts on topic X”</td></tr>
+            <tr><td class="rank">4</td><td>Tavily</td><td class="endpoint">https://mcp.tavily.com/mcp/</td><td>OAuth / keyless</td><td>1k credits/mo</td><td>Search, extract, crawl, research</td><td>Default search with monthly quota</td><td>“SERP + extract these 5 URLs”</td></tr>
+            <tr><td class="rank">5</td><td>Firecrawl</td><td class="endpoint">https://mcp.firecrawl.dev/v2/mcp</td><td>None (keyless)</td><td>Daily per-IP caps</td><td>Scrape / parse pages</td><td>Single-page capture</td><td>“Markdown this pricing page”</td></tr>
+            <tr><td class="rank">6</td><td>Cloudflare API</td><td class="endpoint">https://mcp.cloudflare.com/mcp</td><td>OAuth / token</td><td>CF account</td><td>Full Cloudflare API (code mode)</td><td>You manage CF infra</td><td>“List R2 buckets in account”</td></tr>
+            <tr><td class="rank">7</td><td>Supabase</td><td class="endpoint">https://mcp.supabase.com/mcp</td><td>OAuth</td><td>Free org</td><td>Projects, DB, migrations</td><td>Supabase-backed apps</td><td>“List tables in staging”</td></tr>
+            <tr><td class="rank">8</td><td>Linear</td><td class="endpoint">https://mcp.linear.app/mcp</td><td>OAuth</td><td>Free plan</td><td>Issues, projects, comments</td><td>Team uses Linear</td><td>“Create issue from this stack trace”</td></tr>
+            <tr><td class="rank">9</td><td>Notion</td><td class="endpoint">https://mcp.notion.com/mcp</td><td>OAuth</td><td>All plans</td><td>Workspace search & updates</td><td>Specs/wiki in Notion</td><td>“Find PRD for feature Y”</td></tr>
+            <tr><td class="rank">10</td><td>Sentry</td><td class="endpoint">https://mcp.sentry.dev/mcp</td><td>OAuth</td><td>Developer $0</td><td>Errors, performance, triage</td><td>Prod debugging</td><td>“Top unresolved errors last 7d”</td></tr>
+            <tr><td class="rank">11</td><td>Stripe</td><td class="endpoint">https://mcp.stripe.com</td><td>OAuth / agent key</td><td>Sandbox OK</td><td>Stripe API + doc search</td><td>Payments work</td><td>“Checkout Session metadata docs”</td></tr>
+            <tr><td class="rank">12</td><td>ngrok</td><td class="endpoint">https://mcp.ngrok.com/mcp</td><td>OAuth</td><td>Free account</td><td>Tunnels, endpoints, traffic</td><td>Webhook / remote MCP dev</td><td>“What tunnels are active?”</td></tr>
+            <tr><td class="rank">13</td><td>CF Radar</td><td class="endpoint">https://radar.mcp.cloudflare.com/mcp</td><td>OAuth</td><td>Public stats</td><td>Internet traffic trends</td><td>Research, outages</td><td>“Traffic trends for region X”</td></tr>
+            <tr><td class="rank">14</td><td>Statable</td><td class="endpoint">https://mcp.statable.com/mcp</td><td>OAuth</td><td>1 connector free</td><td>Site analytics & goals</td><td>Already on Statable</td><td>“Visitors vs weekly goal”</td></tr>
+            <tr><td class="rank">15</td><td>is.team</td><td class="endpoint">https://is.team/mcp</td><td>OAuth</td><td>Free plan</td><td>Boards, cards, time</td><td>PM on is.team</td><td>“My cards in workspace Z”</td></tr>
+            <tr><td class="rank">16</td><td>Ethora</td><td class="endpoint">https://mcp.chat.ethora.com/mcp</td><td>Open / OAuth</td><td>Docs; 1k MAU</td><td>Ethora docs & platform</td><td>Building on Ethora</td><td>“React chat SDK quickstart”</td></tr>
+            <tr><td class="rank">17</td><td>Outscraper</td><td class="endpoint">https://api.outscraper.com/mcp</td><td>OAuth / key URL</td><td>Masked previews free</td><td>Maps & business data</td><td>Lead gen (watch spend)</td><td>“Preview GMaps search before paid pull”</td></tr>
+            <tr><td class="rank">18</td><td>IBGE Brasil</td><td class="endpoint">https://ibge.sidneybissoli.com/mcp</td><td>None</td><td>Open gov data</td><td>Brazil SIDRA statistics</td><td>BR demographics / economy</td><td>“Unemployment by state + source URL”</td></tr>
+            <tr><td class="rank">19</td><td>Hostinger</td><td class="endpoint">https://mcp.hostinger.com</td><td>OAuth / token</td><td>Customer acct</td><td>Domains, DNS, VPS API</td><td>Host on Hostinger</td><td>“DNS A record for subdomain”</td></tr>
+            <tr><td class="rank">20</td><td>ShapelessAI</td><td class="endpoint">https://shapelessai.com/mcp</td><td>OAuth</td><td>10 posts/day</td><td>Social posting</td><td>Agent-driven social</td><td>“Schedule posts under daily cap”</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="warn">Honorable mention: GitHub Remote <code>https://api.githubcopilot.com/mcp/</code> — powerful but not universally free (Copilot-capable clients).</p>
+    </section>
+
+    <section>
+      <h2>Discovery directories</h2>
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr><th>Directory</th><th>URL</th><th>Hosted filter</th><th>Notes</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Official MCP Registry</td><td><a href="https://registry.modelcontextprotocol.io/">registry.modelcontextprotocol.io</a></td><td>Metadata</td><td>Canonical publisher index</td></tr>
+            <tr><td>MCP.so</td><td><a href="https://mcp.so/servers?type=remote">mcp.so</a></td><td>Yes (~1,629 remote)</td><td>Community, reviewed</td></tr>
+            <tr><td>Glama</td><td><a href="https://glama.ai/mcp/servers">glama.ai</a></td><td>Connectors + paid host</td><td>Inspector, quality scores</td></tr>
+            <tr><td>PulseMCP</td><td><a href="https://www.pulsemcp.com/servers">pulsemcp.com</a></td><td>Remote filter</td><td>~21k servers</td></tr>
+            <tr><td>awesome-remote-mcp-servers</td><td><a href="https://github.com/punkpeye/awesome-remote-mcp-servers">GitHub</a></td><td>Remote only</td><td>Handshake-verified URLs</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>Cursor config snippet</h2>
+      <div class="card">
+        <p>Add to <code>~/.cursor/mcp.json</code> (HTTP servers only — complete OAuth in UI when prompted):</p>
+        <pre class="endpoint" style="white-space: pre-wrap; margin: 0;">{
+  "mcpServers": {
+    "context7": { "url": "https://mcp.context7.com/mcp" },
+    "cloudflare-docs": { "url": "https://docs.mcp.cloudflare.com/mcp" },
+    "exa": { "url": "https://mcp.exa.ai/mcp" },
+    "tavily": { "url": "https://mcp.tavily.com/mcp/" },
+    "firecrawl": { "url": "https://mcp.firecrawl.dev/v2/mcp" }
+  }
+}</pre>
+      </div>
+    </section>
+
+    <footer>
+      <p>
+        Full research artifact and sources:
+        <a href="https://github.com/seankrux/free-hosted-mcp-guide">github.com/seankrux/free-hosted-mcp-guide</a>.
+        Endpoints and pricing can change — confirm on each vendor’s docs before production use.
+      </p>
+    </footer>
+  </div>
+</body>
+</html>
