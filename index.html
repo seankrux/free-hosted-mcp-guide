@@ -3,203 +3,347 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
   <title>Free Hosted MCP Servers — Ranked Guide</title>
-  <meta name="description" content="Verified free hosted MCP endpoints, discovery directories, and when to use each server. Research dated 2026-11-27." />
+  <meta name="description" content="Verified free hosted MCP endpoints, discovery directories, and when to use each server." />
+  <link rel="preconnect" href="https://fonts.bunny.net" />
+  <link href="https://fonts.bunny.net/css?family=dm-sans:400,500,600,700|fraunces:500,600,700" rel="stylesheet" />
   <style>
     :root {
-      --background: #0c0d10;
-      --foreground: #e8e9ed;
-      --muted: #989aa5;
-      --card: #15171c;
-      --border: #2a2d35;
-      --primary: #6ea8fe;
-      --accent: #7dd3a8;
-      --warning: #f0c674;
-      --radius: 10px;
-      --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+      color-scheme: light dark;
+      --bg: #f6f4ef;
+      --bg-elevated: #ffffff;
+      --fg: #1a1d21;
+      --fg-muted: #4a5058;
+      --fg-subtle: #6b7280;
+      --border: #e2ddd3;
+      --border-strong: #cfc8bc;
+      --accent: #3d5a80;
+      --accent-soft: #e8eef6;
+      --accent-fg: #1e3260;
+      --green: #0d7a5c;
+      --green-soft: #e6f4ef;
+      --amber: #9a6700;
+      --amber-soft: #fff8e6;
+      --code: #2c3440;
+      --code-bg: #ebe8e2;
+      --hero-start: #e8eef6;
+      --hero-end: #f6f4ef;
+      --shadow: 0 1px 2px rgba(26, 29, 33, 0.06), 0 8px 24px rgba(26, 29, 33, 0.06);
+      --radius: 12px;
+      --radius-sm: 8px;
+      --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+      --font-display: "Fraunces", Georgia, serif;
+      --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
     }
-    * { box-sizing: border-box; }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #12141a;
+        --bg-elevated: #1a1e26;
+        --fg: #eef0f4;
+        --fg-muted: #b8bcc6;
+        --fg-subtle: #8b919c;
+        --border: #2c313c;
+        --border-strong: #3d4454;
+        --accent: #8fb4e8;
+        --accent-soft: #1e2a3d;
+        --accent-fg: #c8daf5;
+        --green: #5ecfae;
+        --green-soft: #142822;
+        --amber: #e8c468;
+        --amber-soft: #2a2418;
+        --code: #d4dae4;
+        --code-bg: #252a34;
+        --hero-start: #1a2230;
+        --hero-end: #12141a;
+        --shadow: 0 1px 2px rgba(0, 0, 0, 0.2), 0 12px 32px rgba(0, 0, 0, 0.25);
+      }
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      background-color: var(--bg);
+      color: var(--fg);
+    }
     body {
       margin: 0;
+      min-height: 100vh;
       font-family: var(--font-sans);
-      color: var(--foreground);
-      line-height: 1.55;
       font-size: 15px;
+      line-height: 1.6;
+      background-color: var(--bg);
+      color: var(--fg);
+      -webkit-font-smoothing: antialiased;
     }
-    .wrap { max-width: 1080px; margin: 0 auto; padding: 24px 20px 64px; }
-    header {
-      margin-bottom: 32px;
-      padding-bottom: 24px;
+    a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+    a:hover { text-decoration: underline; }
+
+    .hero {
+      background: linear-gradient(165deg, var(--hero-start) 0%, var(--hero-end) 55%);
       border-bottom: 1px solid var(--border);
+      padding: 40px 20px 36px;
     }
-    h1 { font-size: 1.75rem; font-weight: 650; margin: 0 0 8px; letter-spacing: -0.02em; }
-    .meta { color: var(--muted); font-size: 0.9rem; }
-    .meta a { color: var(--primary); }
-  h2 {
-      font-size: 1.25rem;
-      margin: 40px 0 12px;
-      color: var(--foreground);
+    .hero-inner { max-width: 1080px; margin: 0 auto; }
+    .eyebrow {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 0 10px;
     }
-    h3 { font-size: 1rem; margin: 24px 0 8px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
-    p { color: var(--muted); max-width: 72ch; }
-    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
-    .pill {
-      background: var(--card);
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 4vw, 2.35rem);
+      font-weight: 600;
+      line-height: 1.15;
+      margin: 0 0 12px;
+      letter-spacing: -0.02em;
+      color: var(--fg);
+    }
+    .lead {
+      margin: 0;
+      max-width: 52ch;
+      font-size: 1.05rem;
+      color: var(--fg-muted);
+    }
+  .stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px;
+    }
+    .stat {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      background: var(--bg-elevated);
       border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 0.8rem;
-      color: var(--muted);
+      font-size: 0.8125rem;
+      color: var(--fg-muted);
+      box-shadow: var(--shadow);
     }
-    .pill strong { color: var(--accent); font-weight: 600; }
-    .card {
-      background: var(--card);
+    .stat b { color: var(--fg); font-weight: 600; }
+
+    main { max-width: 1080px; margin: 0 auto; padding: 32px 20px 64px; }
+
+    h2 {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 600;
+      margin: 48px 0 8px;
+      letter-spacing: -0.01em;
+    }
+    h2:first-of-type { margin-top: 0; }
+    .section-note {
+      margin: 0 0 20px;
+      color: var(--fg-subtle);
+      font-size: 0.9375rem;
+      max-width: 65ch;
+    }
+
+    .callout {
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin: 0 0 24px;
+    }
+    .callout ul { margin: 8px 0 0; padding-left: 1.25rem; color: var(--fg-muted); }
+    .callout li { margin: 6px 0; }
+    .callout strong { color: var(--fg); }
+
+    .scroll {
+      overflow-x: auto;
+      margin: 16px 0 24px;
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 16px;
-      margin: 16px 0;
+      background: var(--bg-elevated);
+      box-shadow: var(--shadow);
+      -webkit-overflow-scrolling: touch;
     }
-    .scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 12px 0 20px; border-radius: var(--radius); border: 1px solid var(--border); }
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.82rem;
-      min-width: 880px;
+      font-size: 0.8125rem;
+      min-width: 920px;
     }
     th, td {
       text-align: left;
-      padding: 10px 12px;
+      padding: 12px 14px;
       border-bottom: 1px solid var(--border);
       vertical-align: top;
+      color: var(--fg-muted);
     }
     th {
-      background: #1a1d24;
-      color: var(--muted);
+      background: var(--bg);
+      color: var(--fg-subtle);
       font-weight: 600;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
       position: sticky;
       top: 0;
+      z-index: 1;
     }
-    tr:last-child td { border-bottom: none; }
-    .rank { font-weight: 700; color: var(--primary); width: 2.5em; }
-    code, .endpoint {
+    tbody tr:hover td { background: var(--accent-soft); }
+    tbody tr:last-child td { border-bottom: none; }
+    td:first-child + td,
+    td strong { color: var(--fg); font-weight: 500; }
+    .rank {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 1.75rem;
+      height: 1.75rem;
+      border-radius: 6px;
+      background: var(--green-soft);
+      color: var(--green);
+      font-weight: 700;
+      font-size: 0.75rem;
+    }
+    .endpoint {
       font-family: var(--font-mono);
-      font-size: 0.78rem;
-      color: #c5d4ff;
+      font-size: 0.72rem;
+      line-height: 1.45;
+      color: var(--code);
       word-break: break-all;
     }
-    .warn { color: var(--warning); }
-    footer {
-      margin-top: 48px;
-      padding-top: 20px;
-      border-top: 1px solid var(--border);
-      font-size: 0.85rem;
-      color: var(--muted);
+
+    .code-block {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
     }
-    ul.compact { margin: 8px 0; padding-left: 1.2rem; color: var(--muted); }
-    ul.compact li { margin: 4px 0; }
-    a { color: var(--primary); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    @media (max-width: 640px) {
-      h1 { font-size: 1.4rem; }
-      .wrap { padding: 16px 12px 48px; }
+    .code-block p {
+      margin: 0 0 12px;
+      color: var(--fg-subtle);
+      font-size: 0.875rem;
+    }
+    pre {
+      margin: 0;
+      padding: 16px;
+      background: var(--code-bg);
+      border-radius: var(--radius-sm);
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      line-height: 1.5;
+      color: var(--code);
+    }
+
+    .notice {
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--amber-soft);
+      border: 1px solid var(--border);
+      color: var(--fg-muted);
+      font-size: 0.875rem;
+      margin-top: 12px;
+    }
+    .notice code { font-family: var(--font-mono); font-size: 0.8em; color: var(--code); }
+
+    footer {
+      margin-top: 56px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      font-size: 0.875rem;
+      color: var(--fg-subtle);
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
+  <header class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">MCP · Remote · Free tier</p>
       <h1>Free Hosted MCP Servers</h1>
-      <p class="meta">
-        Ranked for coding agents (Cursor, Claude Code, VS Code). Research verified <strong>2026-11-27</strong>.
-        Hosted = provider runs the endpoint; not local stdio.
-      </p>
-      <div class="pill-row">
-        <span class="pill"><strong>20</strong> servers</span>
-        <span class="pill"><strong>11</strong> directories</span>
-        <span class="pill">Streamable HTTP</span>
-        <span class="pill">No secrets in this doc</span>
+      <p class="lead">Ranked for coding agents in Cursor, Claude Code, and VS Code. Endpoints verified 27 Nov 2026 — provider-hosted, not local stdio.</p>
+      <div class="stats">
+        <span class="stat"><b>20</b> servers</span>
+        <span class="stat"><b>11</b> directories</span>
+        <span class="stat">Streamable HTTP</span>
+        <span class="stat">No secrets on this page</span>
       </div>
-    </header>
+    </div>
+  </header>
 
-    <section>
-      <h2>Quick picks</h2>
-      <div class="card">
-        <ul class="compact">
-          <li><strong>Start here:</strong> Context7 + Cloudflare Docs + Tavily or Exa (docs + web, minimal signup).</li>
-          <li><strong>On Cloudflare:</strong> Add <code>https://mcp.cloudflare.com/mcp</code> after OAuth.</li>
-          <li><strong>Writes:</strong> Enable tool approval for Stripe, Supabase, ngrok, Hostinger, Outscraper.</li>
-        </ul>
-      </div>
-    </section>
+  <main>
+    <h2>Quick picks</h2>
+    <p class="section-note">Add these first; expand only when a workflow needs a SaaS connector.</p>
+    <div class="callout">
+      <ul>
+        <li><strong>Start here:</strong> Context7 + Cloudflare Docs + Tavily or Exa — docs and web with minimal signup.</li>
+        <li><strong>On Cloudflare:</strong> OAuth to <code class="endpoint">https://mcp.cloudflare.com/mcp</code> when you manage CF resources.</li>
+        <li><strong>Writes:</strong> Require tool approval for Stripe, Supabase, ngrok, Hostinger, Outscraper.</li>
+      </ul>
+    </div>
 
-    <section>
-      <h2>Servers by importance</h2>
-      <p>Rank 1 = add first for most dev teams. Examples are prompts you can paste after connecting the server.</p>
-      <div class="scroll">
-        <table>
-          <thead>
-            <tr>
-              <th>#</th>
-              <th>Server</th>
-              <th>Endpoint</th>
-              <th>Auth</th>
-              <th>Free tier</th>
-              <th>Description</th>
-              <th>When to use</th>
-              <th>Example use cases</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td class="rank">1</td><td>Context7</td><td class="endpoint">https://mcp.context7.com/mcp</td><td>OAuth / API key</td><td>1k calls/mo</td><td>Fresh library docs in-context</td><td>Any unfamiliar API or new major version</td><td>“Prisma RLS pattern with current docs”</td></tr>
-            <tr><td class="rank">2</td><td>Cloudflare Docs</td><td class="endpoint">https://docs.mcp.cloudflare.com/mcp</td><td>None</td><td>No limit stated</td><td>Official CF developer docs search</td><td>Workers, R2, DNS, Agents SDK</td><td>“Durable Object alarm API from docs”</td></tr>
-            <tr><td class="rank">3</td><td>Exa</td><td class="endpoint">https://mcp.exa.ai/mcp</td><td>None / OAuth / key</td><td>Keyless rate limits</td><td>Web search + fetch</td><td>Fast research without account</td><td>“Find 2025 posts on topic X”</td></tr>
-            <tr><td class="rank">4</td><td>Tavily</td><td class="endpoint">https://mcp.tavily.com/mcp/</td><td>OAuth / keyless</td><td>1k credits/mo</td><td>Search, extract, crawl, research</td><td>Default search with monthly quota</td><td>“SERP + extract these 5 URLs”</td></tr>
-            <tr><td class="rank">5</td><td>Firecrawl</td><td class="endpoint">https://mcp.firecrawl.dev/v2/mcp</td><td>None (keyless)</td><td>Daily per-IP caps</td><td>Scrape / parse pages</td><td>Single-page capture</td><td>“Markdown this pricing page”</td></tr>
-            <tr><td class="rank">6</td><td>Cloudflare API</td><td class="endpoint">https://mcp.cloudflare.com/mcp</td><td>OAuth / token</td><td>CF account</td><td>Full Cloudflare API (code mode)</td><td>You manage CF infra</td><td>“List R2 buckets in account”</td></tr>
-            <tr><td class="rank">7</td><td>Supabase</td><td class="endpoint">https://mcp.supabase.com/mcp</td><td>OAuth</td><td>Free org</td><td>Projects, DB, migrations</td><td>Supabase-backed apps</td><td>“List tables in staging”</td></tr>
-            <tr><td class="rank">8</td><td>Linear</td><td class="endpoint">https://mcp.linear.app/mcp</td><td>OAuth</td><td>Free plan</td><td>Issues, projects, comments</td><td>Team uses Linear</td><td>“Create issue from this stack trace”</td></tr>
-            <tr><td class="rank">9</td><td>Notion</td><td class="endpoint">https://mcp.notion.com/mcp</td><td>OAuth</td><td>All plans</td><td>Workspace search & updates</td><td>Specs/wiki in Notion</td><td>“Find PRD for feature Y”</td></tr>
-            <tr><td class="rank">10</td><td>Sentry</td><td class="endpoint">https://mcp.sentry.dev/mcp</td><td>OAuth</td><td>Developer $0</td><td>Errors, performance, triage</td><td>Prod debugging</td><td>“Top unresolved errors last 7d”</td></tr>
-            <tr><td class="rank">11</td><td>Stripe</td><td class="endpoint">https://mcp.stripe.com</td><td>OAuth / agent key</td><td>Sandbox OK</td><td>Stripe API + doc search</td><td>Payments work</td><td>“Checkout Session metadata docs”</td></tr>
-            <tr><td class="rank">12</td><td>ngrok</td><td class="endpoint">https://mcp.ngrok.com/mcp</td><td>OAuth</td><td>Free account</td><td>Tunnels, endpoints, traffic</td><td>Webhook / remote MCP dev</td><td>“What tunnels are active?”</td></tr>
-            <tr><td class="rank">13</td><td>CF Radar</td><td class="endpoint">https://radar.mcp.cloudflare.com/mcp</td><td>OAuth</td><td>Public stats</td><td>Internet traffic trends</td><td>Research, outages</td><td>“Traffic trends for region X”</td></tr>
-            <tr><td class="rank">14</td><td>Statable</td><td class="endpoint">https://mcp.statable.com/mcp</td><td>OAuth</td><td>1 connector free</td><td>Site analytics & goals</td><td>Already on Statable</td><td>“Visitors vs weekly goal”</td></tr>
-            <tr><td class="rank">15</td><td>is.team</td><td class="endpoint">https://is.team/mcp</td><td>OAuth</td><td>Free plan</td><td>Boards, cards, time</td><td>PM on is.team</td><td>“My cards in workspace Z”</td></tr>
-            <tr><td class="rank">16</td><td>Ethora</td><td class="endpoint">https://mcp.chat.ethora.com/mcp</td><td>Open / OAuth</td><td>Docs; 1k MAU</td><td>Ethora docs & platform</td><td>Building on Ethora</td><td>“React chat SDK quickstart”</td></tr>
-            <tr><td class="rank">17</td><td>Outscraper</td><td class="endpoint">https://api.outscraper.com/mcp</td><td>OAuth / key URL</td><td>Masked previews free</td><td>Maps & business data</td><td>Lead gen (watch spend)</td><td>“Preview GMaps search before paid pull”</td></tr>
-            <tr><td class="rank">18</td><td>IBGE Brasil</td><td class="endpoint">https://ibge.sidneybissoli.com/mcp</td><td>None</td><td>Open gov data</td><td>Brazil SIDRA statistics</td><td>BR demographics / economy</td><td>“Unemployment by state + source URL”</td></tr>
-            <tr><td class="rank">19</td><td>Hostinger</td><td class="endpoint">https://mcp.hostinger.com</td><td>OAuth / token</td><td>Customer acct</td><td>Domains, DNS, VPS API</td><td>Host on Hostinger</td><td>“DNS A record for subdomain”</td></tr>
-            <tr><td class="rank">20</td><td>ShapelessAI</td><td class="endpoint">https://shapelessai.com/mcp</td><td>OAuth</td><td>10 posts/day</td><td>Social posting</td><td>Agent-driven social</td><td>“Schedule posts under daily cap”</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="warn">Honorable mention: GitHub Remote <code>https://api.githubcopilot.com/mcp/</code> — powerful but not universally free (Copilot-capable clients).</p>
-    </section>
+    <h2>Servers by importance</h2>
+    <p class="section-note">Rank 1 = highest value for most teams. Example prompts work after the server is connected in your client.</p>
+    <div class="scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Server</th>
+            <th>Endpoint</th>
+            <th>Auth</th>
+            <th>Free tier</th>
+            <th>Description</th>
+            <th>When to use</th>
+            <th>Examples</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><span class="rank">1</span></td><td>Context7</td><td class="endpoint">https://mcp.context7.com/mcp</td><td>OAuth / API key</td><td>1k calls/mo</td><td>Current library docs</td><td>New APIs / versions</td><td>Prisma RLS with latest docs</td></tr>
+          <tr><td><span class="rank">2</span></td><td>Cloudflare Docs</td><td class="endpoint">https://docs.mcp.cloudflare.com/mcp</td><td>None</td><td>Stated open</td><td>Official CF docs search</td><td>Workers, R2, DNS</td><td>DO alarm API from docs</td></tr>
+          <tr><td><span class="rank">3</span></td><td>Exa</td><td class="endpoint">https://mcp.exa.ai/mcp</td><td>None / OAuth / key</td><td>Keyless limits</td><td>Web search + fetch</td><td>Quick research</td><td>2025 articles on topic X</td></tr>
+          <tr><td><span class="rank">4</span></td><td>Tavily</td><td class="endpoint">https://mcp.tavily.com/mcp/</td><td>OAuth / keyless</td><td>1k credits/mo</td><td>Search, extract, crawl</td><td>Default search MCP</td><td>SERP + extract URLs</td></tr>
+          <tr><td><span class="rank">5</span></td><td>Firecrawl</td><td class="endpoint">https://mcp.firecrawl.dev/v2/mcp</td><td>None</td><td>Daily IP caps</td><td>Scrape / parse</td><td>Single-page capture</td><td>Markdown a pricing page</td></tr>
+          <tr><td><span class="rank">6</span></td><td>Cloudflare API</td><td class="endpoint">https://mcp.cloudflare.com/mcp</td><td>OAuth / token</td><td>CF account</td><td>Full CF API</td><td>CF infra owners</td><td>List R2 buckets</td></tr>
+          <tr><td><span class="rank">7</span></td><td>Supabase</td><td class="endpoint">https://mcp.supabase.com/mcp</td><td>OAuth</td><td>Free org</td><td>DB & migrations</td><td>Supabase apps</td><td>Tables in staging</td></tr>
+          <tr><td><span class="rank">8</span></td><td>Linear</td><td class="endpoint">https://mcp.linear.app/mcp</td><td>OAuth</td><td>Free plan</td><td>Issues & projects</td><td>Linear workflow</td><td>Create issue from trace</td></tr>
+          <tr><td><span class="rank">9</span></td><td>Notion</td><td class="endpoint">https://mcp.notion.com/mcp</td><td>OAuth</td><td>All plans</td><td>Workspace search</td><td>Wiki in Notion</td><td>Find PRD for feature Y</td></tr>
+          <tr><td><span class="rank">10</span></td><td>Sentry</td><td class="endpoint">https://mcp.sentry.dev/mcp</td><td>OAuth</td><td>Developer $0</td><td>Error triage</td><td>Prod debugging</td><td>Top errors last 7d</td></tr>
+          <tr><td><span class="rank">11</span></td><td>Stripe</td><td class="endpoint">https://mcp.stripe.com</td><td>OAuth / agent key</td><td>Sandbox OK</td><td>Stripe API + docs</td><td>Payments work</td><td>Checkout metadata docs</td></tr>
+          <tr><td><span class="rank">12</span></td><td>ngrok</td><td class="endpoint">https://mcp.ngrok.com/mcp</td><td>OAuth</td><td>Free account</td><td>Tunnels & traffic</td><td>Webhook dev</td><td>Active tunnels?</td></tr>
+          <tr><td><span class="rank">13</span></td><td>CF Radar</td><td class="endpoint">https://radar.mcp.cloudflare.com/mcp</td><td>OAuth</td><td>Public stats</td><td>Internet trends</td><td>Research</td><td>Traffic by region</td></tr>
+          <tr><td><span class="rank">14</span></td><td>Statable</td><td class="endpoint">https://mcp.statable.com/mcp</td><td>OAuth</td><td>1 connector</td><td>Web analytics</td><td>On Statable</td><td>Weekly goal vs traffic</td></tr>
+          <tr><td><span class="rank">15</span></td><td>is.team</td><td class="endpoint">https://is.team/mcp</td><td>OAuth</td><td>Free plan</td><td>Boards & cards</td><td>is.team PM</td><td>My cards in workspace</td></tr>
+          <tr><td><span class="rank">16</span></td><td>Ethora</td><td class="endpoint">https://mcp.chat.ethora.com/mcp</td><td>Open / OAuth</td><td>Docs; 1k MAU</td><td>Ethora platform</td><td>Building on Ethora</td><td>React SDK quickstart</td></tr>
+          <tr><td><span class="rank">17</span></td><td>Outscraper</td><td class="endpoint">https://api.outscraper.com/mcp</td><td>OAuth / key URL</td><td>Previews free</td><td>Maps & leads</td><td>GMB research</td><td>Preview before paid pull</td></tr>
+          <tr><td><span class="rank">18</span></td><td>IBGE Brasil</td><td class="endpoint">https://ibge.sidneybissoli.com/mcp</td><td>None</td><td>Open gov data</td><td>SIDRA statistics</td><td>BR data</td><td>Unemployment by state + URL</td></tr>
+          <tr><td><span class="rank">19</span></td><td>Hostinger</td><td class="endpoint">https://mcp.hostinger.com</td><td>OAuth / token</td><td>Customer acct</td><td>Hosting API</td><td>Hostinger DNS/VPS</td><td>Add A record</td></tr>
+          <tr><td><span class="rank">20</span></td><td>ShapelessAI</td><td class="endpoint">https://shapelessai.com/mcp</td><td>OAuth</td><td>10 posts/day</td><td>Social posting</td><td>Agent social</td><td>Post under daily cap</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="notice">Also consider <strong>GitHub Remote</strong> <code>https://api.githubcopilot.com/mcp/</code> if you use Copilot-capable clients — not listed above because access isn’t universal free.</p>
 
-    <section>
-      <h2>Discovery directories</h2>
-      <div class="scroll">
-        <table>
-          <thead>
-            <tr><th>Directory</th><th>URL</th><th>Hosted filter</th><th>Notes</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>Official MCP Registry</td><td><a href="https://registry.modelcontextprotocol.io/">registry.modelcontextprotocol.io</a></td><td>Metadata</td><td>Canonical publisher index</td></tr>
-            <tr><td>MCP.so</td><td><a href="https://mcp.so/servers?type=remote">mcp.so</a></td><td>Yes (~1,629 remote)</td><td>Community, reviewed</td></tr>
-            <tr><td>Glama</td><td><a href="https://glama.ai/mcp/servers">glama.ai</a></td><td>Connectors + paid host</td><td>Inspector, quality scores</td></tr>
-            <tr><td>PulseMCP</td><td><a href="https://www.pulsemcp.com/servers">pulsemcp.com</a></td><td>Remote filter</td><td>~21k servers</td></tr>
-            <tr><td>awesome-remote-mcp-servers</td><td><a href="https://github.com/punkpeye/awesome-remote-mcp-servers">GitHub</a></td><td>Remote only</td><td>Handshake-verified URLs</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
+    <h2>Where to discover more</h2>
+    <div class="scroll">
+      <table>
+        <thead>
+          <tr><th>Directory</th><th>URL</th><th>Hosted filter</th><th>Notes</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Official Registry</td><td><a href="https://registry.modelcontextprotocol.io/">registry.modelcontextprotocol.io</a></td><td>Metadata</td><td>Canonical publishers</td></tr>
+          <tr><td>MCP.so</td><td><a href="https://mcp.so/servers?type=remote">mcp.so</a></td><td>~1,629 remote</td><td>Community reviewed</td></tr>
+          <tr><td>Glama</td><td><a href="https://glama.ai/mcp/servers">glama.ai</a></td><td>Connectors</td><td>Inspector + scores</td></tr>
+          <tr><td>PulseMCP</td><td><a href="https://www.pulsemcp.com/servers">pulsemcp.com</a></td><td>Remote filter</td><td>~21k listings</td></tr>
+          <tr><td>awesome-remote-mcp-servers</td><td><a href="https://github.com/punkpeye/awesome-remote-mcp-servers">GitHub</a></td><td>Remote only</td><td>Handshake verified</td></tr>
+        </tbody>
+      </table>
+    </div>
 
-    <section>
-      <h2>Cursor config snippet</h2>
-      <div class="card">
-        <p>Add to <code>~/.cursor/mcp.json</code> (HTTP servers only — complete OAuth in UI when prompted):</p>
-        <pre class="endpoint" style="white-space: pre-wrap; margin: 0;">{
+    <h2>Cursor starter config</h2>
+    <div class="code-block">
+      <p>Paste into <code>~/.cursor/mcp.json</code>. Complete OAuth in the client when prompted.</p>
+      <pre>{
   "mcpServers": {
     "context7": { "url": "https://mcp.context7.com/mcp" },
     "cloudflare-docs": { "url": "https://docs.mcp.cloudflare.com/mcp" },
@@ -208,16 +352,11 @@
     "firecrawl": { "url": "https://mcp.firecrawl.dev/v2/mcp" }
   }
 }</pre>
-      </div>
-    </section>
+    </div>
 
     <footer>
-      <p>
-        Full research artifact and sources:
-        <a href="https://github.com/seankrux/free-hosted-mcp-guide">github.com/seankrux/free-hosted-mcp-guide</a>.
-        Endpoints and pricing can change — confirm on each vendor’s docs before production use.
-      </p>
+      <p>Source: <a href="https://github.com/seankrux/free-hosted-mcp-guide">github.com/seankrux/free-hosted-mcp-guide</a>. Confirm endpoints and pricing on vendor docs before production use.</p>
     </footer>
-  </div>
+  </main>
 </body>
 </html>
