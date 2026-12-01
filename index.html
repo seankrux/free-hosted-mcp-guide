@@ -163,6 +163,10 @@
       box-shadow: var(--shadow);
       -webkit-overflow-scrolling: touch;
     }
+    .scroll:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
     table {
       width: 100%;
       border-collapse: collapse;
@@ -281,9 +285,9 @@
       </ul>
     </div>
 
-    <h2>Servers by importance</h2>
+    <h2 id="ranked-servers">Servers by importance</h2>
     <p class="section-note">Rank 1 = highest value for most teams. Example prompts work after the server is connected in your client.</p>
-    <div class="scroll">
+    <div class="scroll" role="region" aria-labelledby="ranked-servers" tabindex="0">
       <table>
         <thead>
           <tr>
@@ -323,8 +327,8 @@
     </div>
     <p class="notice">Also consider <strong>GitHub Remote</strong> <code>https://api.githubcopilot.com/mcp/</code> if you use Copilot-capable clients — not listed above because access isn’t universal free.</p>
 
-    <h2>Where to discover more</h2>
-    <div class="scroll">
+    <h2 id="server-directories">Where to discover more</h2>
+    <div class="scroll" role="region" aria-labelledby="server-directories" tabindex="0">
       <table>
         <thead>
           <tr><th>Directory</th><th>URL</th><th>Hosted filter</th><th>Notes</th></tr>
