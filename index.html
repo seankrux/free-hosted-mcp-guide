@@ -341,7 +341,9 @@
 
     <h2>Cursor starter config</h2>
     <div class="code-block">
-      <p>Paste into <code>~/.cursor/mcp.json</code>. Complete OAuth in the client when prompted.</p>
+      <p>For a new global config, save the JSON below as <code>~/.cursor/mcp.json</code>.</p>
+      <p>If the file already exists, add the server entries you want to its <code>mcpServers</code> object, creating the object if it is missing. Keep other settings and preserve any existing entry with the same server name.</p>
+      <p>Complete OAuth in the client when prompted.</p>
       <pre>{
   "mcpServers": {
     "context7": { "url": "https://mcp.context7.com/mcp" },
