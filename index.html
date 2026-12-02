@@ -176,7 +176,7 @@
       vertical-align: top;
       color: var(--fg-muted);
     }
-    th {
+    thead th {
       background: var(--bg);
       color: var(--fg-subtle);
       font-weight: 600;
@@ -187,9 +187,11 @@
       top: 0;
       z-index: 1;
     }
-    tbody tr:hover td { background: var(--accent-soft); }
-    tbody tr:last-child td { border-bottom: none; }
-    td:first-child + td,
+    tbody th { font-weight: inherit; }
+    tbody tr:hover > * { background: var(--accent-soft); }
+    tbody tr:last-child > * { border-bottom: none; }
+    tbody td:first-child + th,
+    tbody th:first-child + td,
     td strong { color: var(--fg); font-weight: 500; }
     .rank {
       display: inline-flex;
@@ -287,37 +289,37 @@
       <table>
         <thead>
           <tr>
-            <th>#</th>
-            <th>Server</th>
-            <th>Endpoint</th>
-            <th>Auth</th>
-            <th>Free tier</th>
-            <th>Description</th>
-            <th>When to use</th>
-            <th>Examples</th>
+            <th scope="col">#</th>
+            <th scope="col">Server</th>
+            <th scope="col">Endpoint</th>
+            <th scope="col">Auth</th>
+            <th scope="col">Free tier</th>
+            <th scope="col">Description</th>
+            <th scope="col">When to use</th>
+            <th scope="col">Examples</th>
           </tr>
         </thead>
         <tbody>
-          <tr><td><span class="rank">1</span></td><td>Context7</td><td class="endpoint">https://mcp.context7.com/mcp</td><td>OAuth / API key</td><td>1k calls/mo</td><td>Current library docs</td><td>New APIs / versions</td><td>Prisma RLS with latest docs</td></tr>
-          <tr><td><span class="rank">2</span></td><td>Cloudflare Docs</td><td class="endpoint">https://docs.mcp.cloudflare.com/mcp</td><td>None</td><td>Stated open</td><td>Official CF docs search</td><td>Workers, R2, DNS</td><td>DO alarm API from docs</td></tr>
-          <tr><td><span class="rank">3</span></td><td>Exa</td><td class="endpoint">https://mcp.exa.ai/mcp</td><td>None / OAuth / key</td><td>Keyless limits</td><td>Web search + fetch</td><td>Quick research</td><td>2025 articles on topic X</td></tr>
-          <tr><td><span class="rank">4</span></td><td>Tavily</td><td class="endpoint">https://mcp.tavily.com/mcp/</td><td>OAuth / keyless</td><td>1k credits/mo</td><td>Search, extract, crawl</td><td>Default search MCP</td><td>SERP + extract URLs</td></tr>
-          <tr><td><span class="rank">5</span></td><td>Firecrawl</td><td class="endpoint">https://mcp.firecrawl.dev/v2/mcp</td><td>None</td><td>Daily IP caps</td><td>Scrape / parse</td><td>Single-page capture</td><td>Markdown a pricing page</td></tr>
-          <tr><td><span class="rank">6</span></td><td>Cloudflare API</td><td class="endpoint">https://mcp.cloudflare.com/mcp</td><td>OAuth / token</td><td>CF account</td><td>Full CF API</td><td>CF infra owners</td><td>List R2 buckets</td></tr>
-          <tr><td><span class="rank">7</span></td><td>Supabase</td><td class="endpoint">https://mcp.supabase.com/mcp</td><td>OAuth</td><td>Free org</td><td>DB & migrations</td><td>Supabase apps</td><td>Tables in staging</td></tr>
-          <tr><td><span class="rank">8</span></td><td>Linear</td><td class="endpoint">https://mcp.linear.app/mcp</td><td>OAuth</td><td>Free plan</td><td>Issues & projects</td><td>Linear workflow</td><td>Create issue from trace</td></tr>
-          <tr><td><span class="rank">9</span></td><td>Notion</td><td class="endpoint">https://mcp.notion.com/mcp</td><td>OAuth</td><td>All plans</td><td>Workspace search</td><td>Wiki in Notion</td><td>Find PRD for feature Y</td></tr>
-          <tr><td><span class="rank">10</span></td><td>Sentry</td><td class="endpoint">https://mcp.sentry.dev/mcp</td><td>OAuth</td><td>Developer $0</td><td>Error triage</td><td>Prod debugging</td><td>Top errors last 7d</td></tr>
-          <tr><td><span class="rank">11</span></td><td>Stripe</td><td class="endpoint">https://mcp.stripe.com</td><td>OAuth / agent key</td><td>Sandbox OK</td><td>Stripe API + docs</td><td>Payments work</td><td>Checkout metadata docs</td></tr>
-          <tr><td><span class="rank">12</span></td><td>ngrok</td><td class="endpoint">https://mcp.ngrok.com/mcp</td><td>OAuth</td><td>Free account</td><td>Tunnels & traffic</td><td>Webhook dev</td><td>Active tunnels?</td></tr>
-          <tr><td><span class="rank">13</span></td><td>CF Radar</td><td class="endpoint">https://radar.mcp.cloudflare.com/mcp</td><td>OAuth</td><td>Public stats</td><td>Internet trends</td><td>Research</td><td>Traffic by region</td></tr>
-          <tr><td><span class="rank">14</span></td><td>Statable</td><td class="endpoint">https://mcp.statable.com/mcp</td><td>OAuth</td><td>1 connector</td><td>Web analytics</td><td>On Statable</td><td>Weekly goal vs traffic</td></tr>
-          <tr><td><span class="rank">15</span></td><td>is.team</td><td class="endpoint">https://is.team/mcp</td><td>OAuth</td><td>Free plan</td><td>Boards & cards</td><td>is.team PM</td><td>My cards in workspace</td></tr>
-          <tr><td><span class="rank">16</span></td><td>Ethora</td><td class="endpoint">https://mcp.chat.ethora.com/mcp</td><td>Open / OAuth</td><td>Docs; 1k MAU</td><td>Ethora platform</td><td>Building on Ethora</td><td>React SDK quickstart</td></tr>
-          <tr><td><span class="rank">17</span></td><td>Outscraper</td><td class="endpoint">https://api.outscraper.com/mcp</td><td>OAuth / key URL</td><td>Previews free</td><td>Maps & leads</td><td>GMB research</td><td>Preview before paid pull</td></tr>
-          <tr><td><span class="rank">18</span></td><td>IBGE Brasil</td><td class="endpoint">https://ibge.sidneybissoli.com/mcp</td><td>None</td><td>Open gov data</td><td>SIDRA statistics</td><td>BR data</td><td>Unemployment by state + URL</td></tr>
-          <tr><td><span class="rank">19</span></td><td>Hostinger</td><td class="endpoint">https://mcp.hostinger.com</td><td>OAuth / token</td><td>Customer acct</td><td>Hosting API</td><td>Hostinger DNS/VPS</td><td>Add A record</td></tr>
-          <tr><td><span class="rank">20</span></td><td>ShapelessAI</td><td class="endpoint">https://shapelessai.com/mcp</td><td>OAuth</td><td>10 posts/day</td><td>Social posting</td><td>Agent social</td><td>Post under daily cap</td></tr>
+          <tr><td><span class="rank">1</span></td><th scope="row">Context7</th><td class="endpoint">https://mcp.context7.com/mcp</td><td>OAuth / API key</td><td>1k calls/mo</td><td>Current library docs</td><td>New APIs / versions</td><td>Prisma RLS with latest docs</td></tr>
+          <tr><td><span class="rank">2</span></td><th scope="row">Cloudflare Docs</th><td class="endpoint">https://docs.mcp.cloudflare.com/mcp</td><td>None</td><td>Stated open</td><td>Official CF docs search</td><td>Workers, R2, DNS</td><td>DO alarm API from docs</td></tr>
+          <tr><td><span class="rank">3</span></td><th scope="row">Exa</th><td class="endpoint">https://mcp.exa.ai/mcp</td><td>None / OAuth / key</td><td>Keyless limits</td><td>Web search + fetch</td><td>Quick research</td><td>2025 articles on topic X</td></tr>
+          <tr><td><span class="rank">4</span></td><th scope="row">Tavily</th><td class="endpoint">https://mcp.tavily.com/mcp/</td><td>OAuth / keyless</td><td>1k credits/mo</td><td>Search, extract, crawl</td><td>Default search MCP</td><td>SERP + extract URLs</td></tr>
+          <tr><td><span class="rank">5</span></td><th scope="row">Firecrawl</th><td class="endpoint">https://mcp.firecrawl.dev/v2/mcp</td><td>None</td><td>Daily IP caps</td><td>Scrape / parse</td><td>Single-page capture</td><td>Markdown a pricing page</td></tr>
+          <tr><td><span class="rank">6</span></td><th scope="row">Cloudflare API</th><td class="endpoint">https://mcp.cloudflare.com/mcp</td><td>OAuth / token</td><td>CF account</td><td>Full CF API</td><td>CF infra owners</td><td>List R2 buckets</td></tr>
+          <tr><td><span class="rank">7</span></td><th scope="row">Supabase</th><td class="endpoint">https://mcp.supabase.com/mcp</td><td>OAuth</td><td>Free org</td><td>DB & migrations</td><td>Supabase apps</td><td>Tables in staging</td></tr>
+          <tr><td><span class="rank">8</span></td><th scope="row">Linear</th><td class="endpoint">https://mcp.linear.app/mcp</td><td>OAuth</td><td>Free plan</td><td>Issues & projects</td><td>Linear workflow</td><td>Create issue from trace</td></tr>
+          <tr><td><span class="rank">9</span></td><th scope="row">Notion</th><td class="endpoint">https://mcp.notion.com/mcp</td><td>OAuth</td><td>All plans</td><td>Workspace search</td><td>Wiki in Notion</td><td>Find PRD for feature Y</td></tr>
+          <tr><td><span class="rank">10</span></td><th scope="row">Sentry</th><td class="endpoint">https://mcp.sentry.dev/mcp</td><td>OAuth</td><td>Developer $0</td><td>Error triage</td><td>Prod debugging</td><td>Top errors last 7d</td></tr>
+          <tr><td><span class="rank">11</span></td><th scope="row">Stripe</th><td class="endpoint">https://mcp.stripe.com</td><td>OAuth / agent key</td><td>Sandbox OK</td><td>Stripe API + docs</td><td>Payments work</td><td>Checkout metadata docs</td></tr>
+          <tr><td><span class="rank">12</span></td><th scope="row">ngrok</th><td class="endpoint">https://mcp.ngrok.com/mcp</td><td>OAuth</td><td>Free account</td><td>Tunnels & traffic</td><td>Webhook dev</td><td>Active tunnels?</td></tr>
+          <tr><td><span class="rank">13</span></td><th scope="row">CF Radar</th><td class="endpoint">https://radar.mcp.cloudflare.com/mcp</td><td>OAuth</td><td>Public stats</td><td>Internet trends</td><td>Research</td><td>Traffic by region</td></tr>
+          <tr><td><span class="rank">14</span></td><th scope="row">Statable</th><td class="endpoint">https://mcp.statable.com/mcp</td><td>OAuth</td><td>1 connector</td><td>Web analytics</td><td>On Statable</td><td>Weekly goal vs traffic</td></tr>
+          <tr><td><span class="rank">15</span></td><th scope="row">is.team</th><td class="endpoint">https://is.team/mcp</td><td>OAuth</td><td>Free plan</td><td>Boards & cards</td><td>is.team PM</td><td>My cards in workspace</td></tr>
+          <tr><td><span class="rank">16</span></td><th scope="row">Ethora</th><td class="endpoint">https://mcp.chat.ethora.com/mcp</td><td>Open / OAuth</td><td>Docs; 1k MAU</td><td>Ethora platform</td><td>Building on Ethora</td><td>React SDK quickstart</td></tr>
+          <tr><td><span class="rank">17</span></td><th scope="row">Outscraper</th><td class="endpoint">https://api.outscraper.com/mcp</td><td>OAuth / key URL</td><td>Previews free</td><td>Maps & leads</td><td>GMB research</td><td>Preview before paid pull</td></tr>
+          <tr><td><span class="rank">18</span></td><th scope="row">IBGE Brasil</th><td class="endpoint">https://ibge.sidneybissoli.com/mcp</td><td>None</td><td>Open gov data</td><td>SIDRA statistics</td><td>BR data</td><td>Unemployment by state + URL</td></tr>
+          <tr><td><span class="rank">19</span></td><th scope="row">Hostinger</th><td class="endpoint">https://mcp.hostinger.com</td><td>OAuth / token</td><td>Customer acct</td><td>Hosting API</td><td>Hostinger DNS/VPS</td><td>Add A record</td></tr>
+          <tr><td><span class="rank">20</span></td><th scope="row">ShapelessAI</th><td class="endpoint">https://shapelessai.com/mcp</td><td>OAuth</td><td>10 posts/day</td><td>Social posting</td><td>Agent social</td><td>Post under daily cap</td></tr>
         </tbody>
       </table>
     </div>
@@ -327,14 +329,14 @@
     <div class="scroll">
       <table>
         <thead>
-          <tr><th>Directory</th><th>URL</th><th>Hosted filter</th><th>Notes</th></tr>
+          <tr><th scope="col">Directory</th><th scope="col">URL</th><th scope="col">Hosted filter</th><th scope="col">Notes</th></tr>
         </thead>
         <tbody>
-          <tr><td>Official Registry</td><td><a href="https://registry.modelcontextprotocol.io/">registry.modelcontextprotocol.io</a></td><td>Metadata</td><td>Canonical publishers</td></tr>
-          <tr><td>MCP.so</td><td><a href="https://mcp.so/servers?type=remote">mcp.so</a></td><td>~1,629 remote</td><td>Community reviewed</td></tr>
-          <tr><td>Glama</td><td><a href="https://glama.ai/mcp/servers">glama.ai</a></td><td>Connectors</td><td>Inspector + scores</td></tr>
-          <tr><td>PulseMCP</td><td><a href="https://www.pulsemcp.com/servers">pulsemcp.com</a></td><td>Remote filter</td><td>~21k listings</td></tr>
-          <tr><td>awesome-remote-mcp-servers</td><td><a href="https://github.com/punkpeye/awesome-remote-mcp-servers">GitHub</a></td><td>Remote only</td><td>Handshake verified</td></tr>
+          <tr><th scope="row">Official Registry</th><td><a href="https://registry.modelcontextprotocol.io/">registry.modelcontextprotocol.io</a></td><td>Metadata</td><td>Canonical publishers</td></tr>
+          <tr><th scope="row">MCP.so</th><td><a href="https://mcp.so/servers?type=remote">mcp.so</a></td><td>~1,629 remote</td><td>Community reviewed</td></tr>
+          <tr><th scope="row">Glama</th><td><a href="https://glama.ai/mcp/servers">glama.ai</a></td><td>Connectors</td><td>Inspector + scores</td></tr>
+          <tr><th scope="row">PulseMCP</th><td><a href="https://www.pulsemcp.com/servers">pulsemcp.com</a></td><td>Remote filter</td><td>~21k listings</td></tr>
+          <tr><th scope="row">awesome-remote-mcp-servers</th><td><a href="https://github.com/punkpeye/awesome-remote-mcp-servers">GitHub</a></td><td>Remote only</td><td>Handshake verified</td></tr>
         </tbody>
       </table>
     </div>
