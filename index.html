@@ -223,6 +223,28 @@
       color: var(--fg-subtle);
       font-size: 0.875rem;
     }
+    .copy-config-controls:not([hidden]) {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 12px;
+      margin-bottom: 12px;
+    }
+    #copy-config {
+      border: 1px solid var(--accent);
+      border-radius: var(--radius-sm);
+      padding: 6px 12px;
+      background: var(--bg-elevated);
+      color: var(--accent);
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    #copy-config:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    #copy-config-status { font-size: 0.875rem; }
     pre {
       margin: 0;
       padding: 16px;
@@ -342,7 +364,11 @@
     <h2>Cursor starter config</h2>
     <div class="code-block">
       <p>Paste into <code>~/.cursor/mcp.json</code>. Complete OAuth in the client when prompted.</p>
-      <pre>{
+      <div class="copy-config-controls" id="copy-config-controls" hidden>
+        <button type="button" id="copy-config">Copy config</button>
+        <span id="copy-config-status" role="status"></span>
+      </div>
+      <pre id="cursor-starter-config">{
   "mcpServers": {
     "context7": { "url": "https://mcp.context7.com/mcp" },
     "cloudflare-docs": { "url": "https://docs.mcp.cloudflare.com/mcp" },
@@ -357,5 +383,24 @@
       <p>Source: <a href="https://github.com/seankrux/free-hosted-mcp-guide">github.com/seankrux/free-hosted-mcp-guide</a>. Confirm endpoints and pricing on vendor docs before production use.</p>
     </footer>
   </main>
+  <script>
+    if (typeof navigator.clipboard?.writeText === "function") {
+      const config = document.getElementById("cursor-starter-config");
+      const button = document.getElementById("copy-config");
+      const status = document.getElementById("copy-config-status");
+
+      button.addEventListener("click", async () => {
+        status.textContent = "";
+        try {
+          await navigator.clipboard.writeText(config.textContent);
+          status.textContent = "Copied to clipboard.";
+        } catch {
+          status.textContent = "Copy failed. Select and copy the config manually.";
+        }
+      });
+
+      document.getElementById("copy-config-controls").hidden = false;
+    }
+  </script>
 </body>
 </html>
