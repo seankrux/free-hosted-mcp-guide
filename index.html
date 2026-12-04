@@ -301,7 +301,7 @@
           <tr><td><span class="rank">1</span></td><td>Context7</td><td class="endpoint">https://mcp.context7.com/mcp</td><td>OAuth / API key</td><td>1k calls/mo</td><td>Current library docs</td><td>New APIs / versions</td><td>Prisma RLS with latest docs</td></tr>
           <tr><td><span class="rank">2</span></td><td>Cloudflare Docs</td><td class="endpoint">https://docs.mcp.cloudflare.com/mcp</td><td>None</td><td>Stated open</td><td>Official CF docs search</td><td>Workers, R2, DNS</td><td>DO alarm API from docs</td></tr>
           <tr><td><span class="rank">3</span></td><td>Exa</td><td class="endpoint">https://mcp.exa.ai/mcp</td><td>None / OAuth / key</td><td>Keyless limits</td><td>Web search + fetch</td><td>Quick research</td><td>2025 articles on topic X</td></tr>
-          <tr><td><span class="rank">4</span></td><td>Tavily</td><td class="endpoint">https://mcp.tavily.com/mcp/</td><td>OAuth / keyless</td><td>1k credits/mo</td><td>Search, extract, crawl</td><td>Default search MCP</td><td>SERP + extract URLs</td></tr>
+          <tr><td><span class="rank">4</span></td><td>Tavily</td><td class="endpoint">https://mcp.tavily.com/mcp/</td><td>OAuth / keyless</td><td>Rate-limited keyless access. Free accounts get 1,000 credits/month.</td><td>Keyless Search and Extract. Crawl requires an account.</td><td>Default search MCP</td><td>SERP + extract URLs</td></tr>
           <tr><td><span class="rank">5</span></td><td>Firecrawl</td><td class="endpoint">https://mcp.firecrawl.dev/v2/mcp</td><td>None</td><td>Daily IP caps</td><td>Scrape / parse</td><td>Single-page capture</td><td>Markdown a pricing page</td></tr>
           <tr><td><span class="rank">6</span></td><td>Cloudflare API</td><td class="endpoint">https://mcp.cloudflare.com/mcp</td><td>OAuth / token</td><td>CF account</td><td>Full CF API</td><td>CF infra owners</td><td>List R2 buckets</td></tr>
           <tr><td><span class="rank">7</span></td><td>Supabase</td><td class="endpoint">https://mcp.supabase.com/mcp</td><td>OAuth</td><td>Free org</td><td>DB & migrations</td><td>Supabase apps</td><td>Tables in staging</td></tr>
@@ -347,10 +347,14 @@
     "context7": { "url": "https://mcp.context7.com/mcp" },
     "cloudflare-docs": { "url": "https://docs.mcp.cloudflare.com/mcp" },
     "exa": { "url": "https://mcp.exa.ai/mcp" },
-    "tavily": { "url": "https://mcp.tavily.com/mcp/" },
+    "tavily": {
+      "url": "https://mcp.tavily.com/mcp/",
+      "headers": { "X-Tavily-Access-Mode": "keyless" }
+    },
     "firecrawl": { "url": "https://mcp.firecrawl.dev/v2/mcp" }
   }
 }</pre>
+      <p>For Tavily OAuth sign-in, remove the Tavily <code>headers</code> entry.</p>
     </div>
 
     <footer>
