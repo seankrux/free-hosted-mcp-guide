@@ -223,6 +223,10 @@
       color: var(--fg-subtle);
       font-size: 0.875rem;
     }
+    .code-block pre:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
     pre {
       margin: 0;
       padding: 16px;
@@ -342,7 +346,7 @@
     <h2>Cursor starter config</h2>
     <div class="code-block">
       <p>Paste into <code>~/.cursor/mcp.json</code>. Complete OAuth in the client when prompted.</p>
-      <pre>{
+      <pre tabindex="0" role="region" aria-label="Cursor starter JSON example">{
   "mcpServers": {
     "context7": { "url": "https://mcp.context7.com/mcp" },
     "cloudflare-docs": { "url": "https://docs.mcp.cloudflare.com/mcp" },
